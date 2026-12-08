@@ -10,17 +10,23 @@ class Question {
         
     }
     // 2. shuffleChonodices()
-   
-    shuffleChoices() {
-        for (let i=this.choices.length-1; i >= 0; i--)
-        return this.choices[Math.floor(Math.random() * (i + 1))]
+      shuffleChoices() {
+        const choicesShuffled = [];
+
+         for (let i=this.choices.length-1; i >= 0; i--){
+            const index = Math.floor(Math.random() * (i + 1))
+              choicesShuffled.push(this.choices[index]);
+              this.choices.splice(index, 1);
+              
+              
+
     }
-
-
+        return choicesShuffled;
+    }
 }
+//console.log(questionTest.shuffleChoices())
 
 
-
-const questionTest = new Question ("text",["a","b","c"], "b", 1);
+const questionTest = new Question ("text",["a","b","c","d","e"], "b", 1);
 
 console.log(questionTest.shuffleChoices());
