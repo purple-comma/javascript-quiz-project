@@ -30,3 +30,4 @@ class Question {
 const questionTest = new Question ("text",["a","b","c","d","e"], "b", 1);
 
 console.log(questionTest.shuffleChoices());
+
