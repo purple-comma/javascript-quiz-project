@@ -33,6 +33,7 @@ class Quiz {
 
     // 5. checkAnswer(answer)
     checkAnswer(answer){
+        
         if(answer === this.questions[this.currentQuestionIndex])
         {
             this.correctAnswers ++;
@@ -44,8 +45,8 @@ class Quiz {
 
     // 6. hasEnded()
 }
-/*
-const questionsObjects1 = {
+
+const questionsObjects1 = [
 { 
     text:"text",
     questionChoices:["a","b","c","d","e"],
@@ -58,8 +59,9 @@ const questionsObjects1 = {
     correctAnswer: "b", 
     difficulty: 1
 }
-} 
-*/
+]
+
 const quizObject = new Quiz (["Question A", "Question B", "Question C"], 5, 5);
 // console.log(quizObject.shuffleQuestions());
-console.log(quizObject.checkAnswer("Question A"))
+console.log(questionsObjects1.correctAnswer);
+console.log(quizObject.checkAnswer(questionsObjects1))

@@ -10,7 +10,7 @@ class Question {
         
     }
     // 2. shuffleChonodices()
-      shuffleChoices() {
+    shuffleChoices() {
         const choicesShuffled = [];
 
          for (let i=this.choices.length-1; i >= 0; i--){
@@ -27,7 +27,6 @@ class Question {
 //console.log(questionTest.shuffleChoices())
 
 
-const questionTest = new Question ("text",["a","b","c","d","e"], "b", 1);
+const questionTest = new Question ("text",["a","b","c"], "b", 1);
 
 console.log(questionTest.shuffleChoices());
-
