@@ -1,51 +1,50 @@
 class Quiz {
     // YOUR CODE HERE:
-        
-         constructor (questions, timeLimit, timeRemaining){
+
+    constructor(questions, timeLimit, timeRemaining) {
         this.questions = questions;
         this.timeLimit = timeLimit;
         this.timeRemaining = timeRemaining;
-        this.correctAnswers = 0; 
+        this.correctAnswers = 0;
         this.currentQuestionIndex = 0;
-     }
+    }
 
     // 2. getQuestion()
-    getQuestion () {
+    getQuestion() {
         return this.questions[this.currentQuestionIndex]
     }
-    
+
     // 3. moveToNextQuestion()
-    moveToNextQuestion () {
-        this.currentQuestionIndex ++
+    moveToNextQuestion() {
+        this.currentQuestionIndex++
     }
     // 4. shuffleQuestions()
 
     shuffleQuestions() {
         const questionsShuffled = [];
+       // this.questions = this.questions.slice(); // We need the shallow copy of splcie because otherwise the original array becomes empty too
 
-         for (let i=this.questions.length-1; i >= 0; i--){
+        for (let i = this.questions.length - 1; i >= 0; i--) {
             const index = Math.floor(Math.random() * (i + 1))
-              questionsShuffled.push(this.questions[index]);
-              this.questions.splice(index, 1);        
-    }
+            questionsShuffled.push(this.questions[index]);
+            this.questions.splice(index, 1);
+        }
+      //  this.questions = questionsShuffled // // Update the questions because index.js doesn't use the returned array
         return questionsShuffled;
     }
 
     // 5. checkAnswer(answer)
-    checkAnswer(answer){
+    checkAnswer(answer) {
         const currentQuestion = this.getQuestion();
-            if(answer === currentQuestion.answer)
-            {
-                this.correctAnswers ++;
-                
-            }
-            
+        if (answer === currentQuestion.answer) {
+            this.correctAnswers++;
         }
+    }
 
 
     // 6. hasEnded()
     hasEnded() {
-        if (this.currentQuestionIndex === this.questions.length){
+        if (this.currentQuestionIndex === this.questions.length) {
             return true
         } else {
             return false
@@ -53,26 +52,25 @@ class Quiz {
     }
 
     // Day 2 filterQuestionsByDifficulty
-     filterQuestionsByDifficulty(difficulty) {
-    if (difficulty < 1 || difficulty > 3 || typeof difficulty !== "number") {
-        //console.log(difficulty);
-      return;
+    filterQuestionsByDifficulty(difficulty) {
+        if (difficulty < 1 || difficulty > 3 || typeof difficulty !== "number") {
+            //console.log(difficulty);
+            return;
+        }
+
+        this.questions = this.questions.filter(function (question) {
+            //console.log(question.difficulty);
+            return (question.difficulty === difficulty);
+        }
+
+        );
     }
 
-    this.questions = this.questions.filter(function (question){
-       //console.log(question.difficulty);
-    
-        return (question.difficulty === difficulty);}
-
-    );
-  }
-
     averageDifficulty() {
-       
-        const sum = this.questions.reduce((acc , curr) => acc + curr.difficulty, 0);
+        const sum = this.questions.reduce((acc, curr) => acc + curr.difficulty, 0);
         const averageDifficulty = sum / this.questions.length;
         return averageDifficulty;
-  }
+    }
 }
 /*
 const questionsObjects1 = [
@@ -101,4 +99,4 @@ quizObject.hasEnded();
  quizObject.filterQuestionsByDifficulty(questionsObjects1[1].difficulty);
  */
 
- 
+
