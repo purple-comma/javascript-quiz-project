@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /************  QUIZ DATA  ************/
-  
+
   // Array with the quiz questions
   const questions = [
     new Question("What is 2 + 2?", ["3", "4", "5", "6"], "4", 1),
@@ -36,12 +36,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /************  QUIZ INSTANCE  ************/
-  
+
   // Create a new Quiz instance object
   const quiz = new Quiz(questions, quizDuration, quizDuration);
   // Shuffle the quiz questions
   quiz.shuffleQuestions();
-console.log("first print here ",quiz);
+  console.log("first print here ", quiz);
 
   /************  SHOW INITIAL CONTENT  ************/
 
@@ -55,7 +55,7 @@ console.log("first print here ",quiz);
 
   // Show first question
   showQuestion();
-  
+
 
 
   /************  TIMER  ************/
@@ -75,7 +75,7 @@ console.log("first print here ",quiz);
   // nextButtonHandler() - Handles the click on the next button
   // showResults() - Displays the end view and the quiz results
 
-const question = [];
+  // const question = [];
 
   function showQuestion() {
     // If the quiz has ended, show the results
@@ -89,67 +89,70 @@ const question = [];
     choiceContainer.innerHTML = "";
 
     // Get the current question from the quiz by calling the Quiz class method `getQuestion()`
-     question = quiz.getQuestion();
+    const question = quiz.getQuestion();
     // Shuffle the choices of the current question by calling the method 'shuffleChoices()' on the question object
     question.shuffleChoices();
-    
-    
+
+
 
     // YOUR CODE HERE:
     //
     // 1. Show the question
     // Update the inner text of the question container element and show the question text
-        questionContainer.innerText = question.text;
-      
-       
-    
+    questionContainer.innerText = question.text;
+    console.log(questionContainer.innerText)
+
+
+
     // 2. Update the green progress bar
     // Update the green progress bar (div#progressBar) width so that it shows the percentage of questions answered
-    const percentage = (quiz.currentQuestionIndex /quiz.questions.length)*100;
-    progressBar.style.width = '${percentage}%';
+    const percentage = (quiz.currentQuestionIndex / quiz.questions.length) * 100;
+    progressBar.style.width = `${percentage}%`;
     //progressBar.style.width = `65%`; // This value is hardcoded as a placeholder
 
     // 3. Update the question count text 
     // Update the question count (div#questionCount) show the current question out of total questions
-    
-    //questionCount.innerText = `Question 1 of 10`; //  This value is hardcoded as a placeholder
-questionCount.innerText = 'Question ${quiz.cuurentQuestionIndex} of {quiz.questions.length}';
 
-    
+    //questionCount.innerText = `Question 1 of 10`; //  This value is hardcoded as a placeholder
+    questionCount.innerText = `Question ${quiz.currentQuestionIndex} of ${quiz.questions.length}`;
+
+
     // 4. Create and display new radio input element with a label for each choice.
     // Loop through the current question `choices`.
-      // For each choice create a new radio input with a label, and append it to the choice container.
-      // Each choice should be displayed as a radio input element with a label:
-      /* 
-          <input type="radio" name="choice" value="CHOICE TEXT HERE">
-          <label>CHOICE TEXT HERE</label>
-        <br>
-      */
-      // Hint 1: You can use the `document.createElement()` method to create a new element.
-      // Hint 2: You can use the `element.type`, `element.name`, and `element.value` properties to set the type, name, and value of an element.
-      // Hint 3: You can use the `element.appendChild()` method to append an element to the choices container.
-      // Hint 4: You can use the `element.innerText` property to set the inner text of an element.
-      
-        quiz.question.choices.forEach((choice) => {
-          const input = document.createElement("input");
-          const label = document.createElement("label");
-        
-          input.type ='radio';
-          input.name ='choice';
-          input.value = choice;
-          label.innerText=choice;
-          choiceContainer.appendChild(input);
-          choiceContainer.appendChild(label);
-          
+    // For each choice create a new radio input with a label, and append it to the choice container.
+    // Each choice should be displayed as a radio input element with a label:
+    /* 
+        <input type="radio" name="choice" value="CHOICE TEXT HERE">
+        <label>CHOICE TEXT HERE</label>
+      <br>
+    */
+    // Hint 1: You can use the `document.createElement()` method to create a new element.
+    // Hint 2: You can use the `element.type`, `element.name`, and `element.value` properties to set the type, name, and value of an element.
+    // Hint 3: You can use the `element.appendChild()` method to append an element to the choices container.
+    // Hint 4: You can use the `element.innerText` property to set the inner text of an element.
 
-        });
-      
+
+    question.choices.forEach(choice => {
+      const input = document.createElement("input");
+      const label = document.createElement("label");
+      const break1 = document.createElement("br")
+      input.type = 'radio';
+      input.name = 'choice';
+      input.value = choice;
+      label.innerText = choice;
+      choiceContainer.appendChild(input);
+      choiceContainer.appendChild(label);
+      choiceContainer.appendChild(break1);
+
+
+    });
+
   }
-  
-console.log("this prints quiz", quiz);
-         console.log("this prints question",question);
-         console.log("this prints questions array", questions);
-         console.log("this prints question text", question.text);
+
+  console.log("this prints quiz", quiz);
+  console.log("this prints question", question);
+  console.log("this prints questions array", questions);
+  console.log("this prints question text", question.text);
 
 
 
@@ -197,9 +200,28 @@ console.log("this prints quiz", quiz);
 
     // 2. Show the end view (div#endView)
     endView.style.display = "flex";
-    
+
     // 3. Update the result container (div#result) inner text to show the number of correct answers out of total questions
-    resultContainer.innerText = `You scored 1 out of 1 correct answers!`; // This value is hardcoded as a placeholder
+    resultContainer.innerText = `You scored ${quiz.correctAnswers} out of ${quiz.questions.length} correct answers!`; // This value is hardcoded as a placeholder
   }
-  
+  const resetButton = document.getElementById("restartButton")
+  resetButton.addEventListener("click", function () {
+
+    quiz.currentQuestionIndex = 0;
+    // Reset the currentQuestionIndex to 0
+    // Reset the correctAnswers to 0
+    quiz.correctAnswers = 0;
+    // Shuffle the questions
+    quiz.shuffleQuestions();
+    // Show the first question
+    showQuestion() 
+   
+    quizView.style.display = "block"
+     endView.style.display = "none"
+
+
+    //return this.addEventListener
+
+  })
+
 });

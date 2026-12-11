@@ -12,14 +12,14 @@ class Question {
   // 2. shuffleChonodices()
   shuffleChoices() {
     const choicesShuffled = [];
-    //this.choices = this.choices.slice(); // We need the shallow copy of splcie because otherwise the original array becomes empty too
+   this.choices = this.choices.slice(); // We need the shallow copy of splcie because otherwise the original array becomes empty too
 
     for (let i = this.choices.length - 1; i >= 0; i--) {
       const index = Math.floor(Math.random() * (i + 1))
       choicesShuffled.push(this.choices[index]);
       this.choices.splice(index, 1);
     }
-    //this.choices = choicesShuffled // // Update the choices because index.js doesn't use the returned array this.choices = choicesShuffled;
+    this.choices = choicesShuffled // // Update the choices because index.js doesn't use the returned array this.choices = choicesShuffled;
 return choicesShuffled;
     return choicesShuffled;
   }

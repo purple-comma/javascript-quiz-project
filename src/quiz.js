@@ -22,14 +22,14 @@ class Quiz {
 
     shuffleQuestions() {
         const questionsShuffled = [];
-       // this.questions = this.questions.slice(); // We need the shallow copy of splcie because otherwise the original array becomes empty too
+     this.questions = this.questions.slice(); // We need the shallow copy of splcie because otherwise the original array becomes empty too
 
         for (let i = this.questions.length - 1; i >= 0; i--) {
             const index = Math.floor(Math.random() * (i + 1))
             questionsShuffled.push(this.questions[index]);
             this.questions.splice(index, 1);
         }
-      //  this.questions = questionsShuffled // // Update the questions because index.js doesn't use the returned array
+      this.questions = questionsShuffled // // Update the questions because index.js doesn't use the returned array
         return questionsShuffled;
     }
 
