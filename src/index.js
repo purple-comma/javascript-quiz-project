@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     new Question("What is the mass–energy equivalence equation?", ["E = mc^2", "E = m*c^2", "E = m*c^3", "E = m*c"], "E = mc^2", 3),
     // Add more questions here
   ];
-  const quizDuration = 120; // 120 seconds (2 minutes)
+  const quizDuration = 20; // 120 seconds (2 minutes)
 
 
   /************  QUIZ INSTANCE  ************/
@@ -60,18 +60,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /************  TIMER  ************/
 
-  let timer;
-  // timer = setInterval(function () {
-  //   quiz.timeRemaining --
-  //   const minutes = (quiz.timeRemaining/60).toString
-  //   const second = (quiz.timeRemaining % 60).toString
-  //   timeRemainingContainer.innerText = `${minutes}:${seconds}`;
-  //   console.log(quiz.timeRemaining)
-  //   if(quiz.timeRemaining === 0 ) {
-  //     clearInterval(timer)
-  //   }
-  // }, 1000)
-  
+  let timer = setInterval(countTime, 1000)
+  function countTime() {
+    quiz.timeRemaining--
+
+    timeRemainingContainer.innerText = formatTimer(quiz.timeRemaining)
+    console.log(quiz.timeRemaining)
+    if (quiz.timeRemaining === 0) {
+      showResults()
+    }
+  }
+
+  function formatTimer(time) {
+    const minutes = Math.floor(time / 60).toString().padStart(2, "0");
+    const second = (time % 60).toString().padStart(2, "0");
+    return `${minutes}:${second}`
+  }
+
+
 
   /************  EVENT LISTENERS  ************/
 
@@ -124,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Update the question count (div#questionCount) show the current question out of total questions
 
     //questionCount.innerText = `Question 1 of 10`; //  This value is hardcoded as a placeholder
-    questionCount.innerText = `Question ${quiz.currentQuestionIndex +1} of ${quiz.questions.length}`;
+    questionCount.innerText = `Question ${quiz.currentQuestionIndex + 1} of ${quiz.questions.length}`;
 
 
     // 4. Create and display new radio input element with a label for each choice.
@@ -213,8 +219,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3. Update the result container (div#result) inner text to show the number of correct answers out of total questions
     resultContainer.innerText = `You scored ${quiz.correctAnswers} out of ${quiz.questions.length} correct answers!`; // This value is hardcoded as a placeholder
+    clearInterval(timer)
+    quiz.timeRemaining = quizDuration
+    timeRemainingContainer.innerText = formatTimer(quiz.timeRemaining)
+
   }
   const resetButton = document.getElementById("restartButton")
+
   resetButton.addEventListener("click", function () {
 
     quiz.currentQuestionIndex = 0;
@@ -224,11 +235,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // Shuffle the questions
     quiz.shuffleQuestions();
     // Show the first question
-    showQuestion() 
-   
-    quizView.style.display = "block"
-     endView.style.display = "none"
+    showQuestion()
 
+    quizView.style.display = "block"
+    endView.style.display = "none"
+    timer = setInterval(countTime, 1000)
 
     //return this.addEventListener
 

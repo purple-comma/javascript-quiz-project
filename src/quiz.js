@@ -45,6 +45,7 @@ class Quiz {
     // 6. hasEnded()
     hasEnded() {
         if (this.currentQuestionIndex === this.questions.length) {
+            
             return true
         } else {
             return false
