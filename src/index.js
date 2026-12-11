@@ -61,7 +61,17 @@ document.addEventListener("DOMContentLoaded", () => {
   /************  TIMER  ************/
 
   let timer;
-
+  // timer = setInterval(function () {
+  //   quiz.timeRemaining --
+  //   const minutes = (quiz.timeRemaining/60).toString
+  //   const second = (quiz.timeRemaining % 60).toString
+  //   timeRemainingContainer.innerText = `${minutes}:${seconds}`;
+  //   console.log(quiz.timeRemaining)
+  //   if(quiz.timeRemaining === 0 ) {
+  //     clearInterval(timer)
+  //   }
+  // }, 1000)
+  
 
   /************  EVENT LISTENERS  ************/
 
@@ -114,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Update the question count (div#questionCount) show the current question out of total questions
 
     //questionCount.innerText = `Question 1 of 10`; //  This value is hardcoded as a placeholder
-    questionCount.innerText = `Question ${quiz.currentQuestionIndex} of ${quiz.questions.length}`;
+    questionCount.innerText = `Question ${quiz.currentQuestionIndex +1} of ${quiz.questions.length}`;
 
 
     // 4. Create and display new radio input element with a label for each choice.
